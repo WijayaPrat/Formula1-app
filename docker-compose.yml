@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: ./Formula1-project-backend
+      dockerfile: Dockerfile
+    container_name: f1-backend
+    env_file:
+      - ./Formula1-project-backend/.env
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build:
+      context: ./Formula1-project-main
+      dockerfile: Dockerfile
+    container_name: f1-frontend
+    ports:
+
+      - "3000:80"
+    depends_on:
+      - backend
